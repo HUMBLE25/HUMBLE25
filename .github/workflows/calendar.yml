@@ -22,7 +22,7 @@ jobs:
           gh api graphql -f query='query {user(login:"HUMBLE25"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}}}' | python3 scripts/calendar_bricks.py
       - name: Publish changed map
         run: |
-          git add assets/contributions.svg
+          git add assets/contributions.svg assets/city.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

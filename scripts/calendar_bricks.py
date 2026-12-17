@@ -45,3 +45,11 @@ for row in range(7):
 svg.append('</svg>')
 Path("assets/contributions.svg").write_text("\n".join(svg) + "\n", encoding="utf-8")
 
+
+# The city consumes aggregate counts only, without repository identifiers.
+summary = {
+    "date": dates[-1].isoformat(),
+    "total": total,
+    "weeks": [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks],
+}
+Path("assets/city.json").write_text(json.dumps(summary) + "\n", encoding="ascii")
