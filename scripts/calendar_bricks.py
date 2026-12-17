@@ -23,14 +23,14 @@ svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="207" viewBo
        '<defs>']
 for index, (face, top, side) in enumerate([
     ("#29405b", "#345171", "#182537"), ("#39d6a3", "#52ffc9", "#217f67"),
-    ("#ffb735", "#ffdc50", "#aa671e")]):
+    ("#39cfee", "#77edff", "#1286af"), ("#ffb735", "#ffdc50", "#aa671e"), ("#ff714f", "#ffad77", "#b74234")]):
     svg.append(f'<g id="cap{index}"><path d="M0 0l6 -4h15l-6 4Z" fill="{top}"/>'
                f'<ellipse cx="10.5" cy="-2" rx="4" ry="1.7" fill="{side}"/>'
                f'<ellipse cx="10.5" cy="-3.4" rx="4" ry="1.7" fill="{face}"/></g>')
     for n in sorted({day["contributionCount"] for day in days}):
-        if index != min(2, (n > 0) + (n >= 3)):
+        if index != sum(n >= threshold for threshold in (1, 5, 20, 50)):
             continue
-        h = 5 + min(39, round(11 * math.sqrt(n)))
+        h = 5 + min(39, round(5.5 * math.log2(1 + n)))
         svg.append(f'<g id="b{n}" transform="translate(0 {-h})">'
                    f'<path fill="{side}" d="M15 0l6 -4v{h}l-6 4Z"/>'
                    f'<rect width="15" height="{h}" rx="1" fill="{face}"/>'
